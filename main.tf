@@ -8,6 +8,7 @@ module "oauth2_applications" {
   icon          = each.value.icon
   description   = each.value.description
   redirect_uris = each.value.redirect_uris
+  client_type   = each.value.client_type
 
   authorization_flow_id = data.authentik_flow.authorization.id
   invalidation_flow_id  = data.authentik_flow.invalidation.id

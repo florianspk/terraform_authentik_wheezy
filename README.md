@@ -43,7 +43,8 @@ The state holds the OIDC client secrets in plaintext.
 
 ## Applications
 
-Each entry in `oauth2_applications` creates a confidential OIDC provider and
+Each entry in `oauth2_applications` creates an OIDC provider (confidential by
+default; `client_type = "public"` for an app that uses PKCE without a secret) and
 its application. The client_id is the map key; scopes are `openid email
 profile` (the `groups` claim comes with `profile`); redirect URIs are matched
 strictly. `restrict_to_groups` limits the app to members of those groups.

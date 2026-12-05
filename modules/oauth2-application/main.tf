@@ -1,7 +1,7 @@
 resource "authentik_provider_oauth2" "this" {
   name        = var.name
   client_id   = var.slug
-  client_type = "confidential"
+  client_type = var.client_type
   grant_types = ["authorization_code", "refresh_token"]
 
   access_token_validity = "hours=1"
