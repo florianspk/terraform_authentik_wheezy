@@ -28,6 +28,7 @@ variable "oauth2_applications" {
     icon               = optional(string, "")
     description        = optional(string, "")
     redirect_uris      = list(string)
+    client_type        = optional(string, "confidential")
     restrict_to_groups = optional(list(string), [])
   }))
   default = {}

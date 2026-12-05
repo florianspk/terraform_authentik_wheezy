@@ -18,6 +18,17 @@ variable "description" {
   type = string
 }
 
+variable "client_type" {
+  description = "confidential (client secret) or public (PKCE only, no secret)."
+  type        = string
+  default     = "confidential"
+
+  validation {
+    condition     = contains(["confidential", "public"], var.client_type)
+    error_message = "client_type must be confidential or public."
+  }
+}
+
 variable "redirect_uris" {
   type = list(string)
 }
